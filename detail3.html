@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Septiani Ananda - Student Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+            },
+            colors: {
+              ocean: {
+                900: "#0f172a",
+                800: "#1e3a5f",
+                700: "#1e40af",
+                600: "#2563eb",
+                500: "#3b82f6",
+                400: "#60a5fa",
+                300: "#93c5fd",
+                100: "#dbeafe",
+                50: "#eff6ff",
+              },
+            },
+            animation: {
+              float: "float 6s ease-in-out infinite",
+              "fade-up": "fadeUp 0.8s ease-out forwards",
+              "fade-in": "fadeIn 0.6s ease-out forwards",
+              "scale-in": "scaleIn 0.5s ease-out forwards",
+              "slide-right":
+                "slideRight 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards",
+              "slide-left":
+                "slideLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards",
+              "zoom-in":
+                "zoomIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
+              "pulse-slow": "pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0px)" },
+                "50%": { transform: "translateY(-10px)" },
+              },
+              fadeUp: {
+                "0%": { opacity: "0", transform: "translateY(40px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              fadeIn: {
+                "0%": { opacity: "0" },
+                "100%": { opacity: "1" },
+              },
+              slideRight: {
+                "0%": { opacity: "0", transform: "translateX(-50px)" },
+                "100%": { opacity: "1", transform: "translateX(0)" },
+              },
+              slideLeft: {
+                "0%": { opacity: "0", transform: "translateX(50px)" },
+                "100%": { opacity: "1", transform: "translateX(0)" },
+              },
+              scaleIn: {
+                "0%": { opacity: "0", transform: "scale(0.95)" },
+                "100%": { opacity: "1", transform: "scale(1)" },
+              },
+              zoomIn: {
+                "0%": { opacity: "0", transform: "scale(0.5)" },
+                "100%": { opacity: "1", transform: "scale(1)" },
+              },
+            },
+          },
+        },
+      };
+
+      // Scroll Reveal Intersection Observer
+      document.addEventListener("DOMContentLoaded", () => {
+        const observerOptions = {
+          threshold: 0.1,
+          rootMargin: "0px 0px -50px 0px",
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        document.querySelectorAll(".reveal").forEach((el) => {
+          observer.observe(el);
+        });
+      });
+    </script>
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+        min-height: 100vh;
+        scroll-behavior: smooth;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 5px;
+        border: 2px solid #f1f5f9;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #3b82f6;
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+      }
+
+      .profile-image-container {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .profile-image-container::before {
+        content: "";
+        position: absolute;
+        inset: -4px;
+        background: linear-gradient(135deg, #3b82f6, #06b6d4, #3b82f6);
+        border-radius: 1.5rem;
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .profile-image-container:hover::before {
+        opacity: 1;
+        animation: rotate 3s linear infinite;
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .info-card {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .info-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+      }
+
+      .social-btn {
+        transition: all 0.3s ease;
+      }
+
+      .social-btn:hover {
+        transform: translateY(-4px);
+        background: #3b82f6;
+        color: white;
+        border-color: #3b82f6;
+      }
+
+      .quote-box {
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .quote-box::before {
+        content: '"';
+        position: absolute;
+        top: -20px;
+        right: 20px;
+        font-size: 150px;
+        opacity: 0.1;
+        font-family: serif;
+        line-height: 1;
+      }
+
+      .wave-decoration {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 200px;
+        height: 100px;
+        opacity: 0.1;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+        background-size: cover;
+      }
+
+      .badge-float {
+        animation: float 3s ease-in-out infinite;
+      }
+
+      /* Music Player Styles */
+      .music-player {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 1000;
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .player-container {
+        background: rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(25px) saturate(200%);
+        -webkit-backdrop-filter: blur(25px) saturate(200%);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 2rem;
+        padding: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0;
+        box-shadow:
+          0 25px 50px -12px rgba(0, 0, 0, 0.15),
+          inset 0 0 20px rgba(255, 255, 255, 0.2);
+        width: 56px;
+        height: 56px;
+        overflow: hidden;
+        transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        cursor: pointer;
+        position: relative;
+      }
+
+      .player-container::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          120deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transform: translateX(-100%);
+        transition: 0.6s;
+      }
+
+      .player-container:hover::before {
+        transform: translateX(100%);
+      }
+
+      .player-container.expanded {
+        width: 300px;
+        gap: 1rem;
+        padding-right: 1.25rem;
+      }
+
+      .album-art {
+        width: 40px;
+        height: 40px;
+        border-radius: 1.5rem;
+        background: linear-gradient(135deg, #3b82f6, #1e40af);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        flex-shrink: 0;
+        position: relative;
+        transition: all 0.5s ease;
+      }
+
+      .player-container.playing .album-art {
+        border-radius: 50%;
+      }
+
+      .player-container.playing #musicIcon {
+        opacity: 0;
+      }
+
+      .music-info {
+        flex: 1;
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: all 0.3s ease;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+
+      .player-container.expanded .music-info {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .track-name {
+        font-weight: 700;
+        font-size: 0.875rem;
+        color: #1e293b;
+        display: block;
+      }
+
+      .artist-name {
+        font-size: 0.75rem;
+        color: #64748b;
+        display: block;
+      }
+
+      .player-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        opacity: 0;
+        transition: all 0.3s ease;
+      }
+
+      .player-container.expanded .player-controls {
+        opacity: 1;
+      }
+
+      .play-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #3b82f6;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        transition: all 0.2s ease;
+      }
+
+      .play-btn:hover {
+        transform: scale(1.1);
+      }
+
+      .progress-bar-container {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: rgba(0, 0, 0, 0.05);
+      }
+
+      .progress-bar-fill {
+        height: 100%;
+        background: #3b82f6;
+        width: 0%;
+        transition: width 0.1s linear;
+      }
+
+      .music-visualizer {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .player-container.playing .music-visualizer {
+        opacity: 1;
+      }
+
+      .vis-bar {
+        width: 2px;
+        height: 10px;
+        background: white;
+        border-radius: 1px;
+        animation: vis-anim 0.5s ease-in-out infinite alternate;
+      }
+
+      .vis-1 {
+        animation-duration: 0.5s;
+        animation-delay: 0.1s;
+      }
+      .vis-2 {
+        animation-duration: 0.7s;
+        animation-delay: 0.2s;
+      }
+      .vis-3 {
+        animation-duration: 0.4s;
+        animation-delay: 0s;
+      }
+
+      @keyframes vis-anim {
+        0% {
+          height: 4px;
+        }
+        100% {
+          height: 12px;
+        }
+      }
+
+      /* Reveal Animations */
+      .reveal {
+        opacity: 0;
+        transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        will-change: transform, opacity;
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) !important;
+      }
+
+      .reveal-up {
+        transform: translateY(50px);
+      }
+      .reveal-down {
+        transform: translateY(-50px);
+      }
+      .reveal-left {
+        transform: translateX(-50px);
+      }
+      .reveal-right {
+        transform: translateX(50px);
+      }
+      .reveal-zoom {
+        transform: scale(0.9);
+      }
+
+      .stagger-1 {
+        transition-delay: 0.1s;
+      }
+      .stagger-2 {
+        transition-delay: 0.2s;
+      }
+      .stagger-3 {
+        transition-delay: 0.3s;
+      }
+      .stagger-4 {
+        transition-delay: 0.4s;
+      }
+      .stagger-5 {
+        transition-delay: 0.5s;
+      }
+
+      .nav-link {
+        position: relative;
+        transition: color 0.3s ease;
+      }
+
+      .nav-link:hover {
+        color: #3b82f6;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: #3b82f6;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        transform: translateX(-50%);
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      .login-btn {
+        background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+        transition: all 0.3s ease;
+      }
+
+      .login-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4);
+      }
+
+      .info-row {
+        transition: all 0.3s ease;
+      }
+
+      .info-row:hover {
+        background: #f8fafc;
+        transform: translateX(8px);
+      }
+    </style>
+  </head>
+  <body class="text-gray-800">
+    <!-- Navigation -->
+    <nav
+      class="fixed top-4 left-1/2 transform -translate-x-1/2 z-[100] w-[95%] max-w-6xl"
+    >
+      <div
+        class="glass-nav rounded-full px-6 py-3 flex items-center justify-between shadow-lg reveal active bg-white/80 backdrop-blur-md border border-white/30"
+      >
+        <a
+          href="index.html"
+          class="flex items-center gap-2 cursor-pointer group"
+        >
+          <img
+            src="logo pepeleghiji.png"
+            alt="Logo"
+            class="w-10 h-10 object-contain transition-transform group-hover:scale-110"
+          />
+          <div class="flex flex-col">
+            <span class="font-bold text-ocean-900 leading-tight">X PPLG 1</span>
+            <span
+              class="text-[10px] text-ocean-500 font-semibold uppercase tracking-widest leading-tight"
+              >Innovation Class</span
+            >
+          </div>
+        </a>
+
+        <div
+          class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600"
+        >
+          <a
+            href="index.html"
+            class="nav-link hover:text-ocean-600 transition-colors"
+            >Beranda</a
+          >
+          <a
+            href="index.html#struktur"
+            class="nav-link text-ocean-600 transition-colors"
+            >Struktur</a
+          >
+          <a
+            href="index.html#siswa"
+            class="nav-link hover:text-ocean-600 transition-colors"
+            >Siswa</a
+          >
+          <a
+            href="index.html#galeri"
+            class="nav-link hover:text-ocean-600 transition-colors"
+            >Galeri</a
+          >
+          <a
+            href="index.html#kontak"
+            class="nav-link hover:text-ocean-600 transition-colors"
+            >Kontak</a
+          >
+        </div>
+
+        <div class="flex items-center gap-4">
+          <button
+            onclick="showNotification()"
+            class="hidden md:block px-5 py-2 bg-ocean-100 text-ocean-700 rounded-full text-xs font-bold hover:bg-ocean-200 transition-colors"
+          >
+            Join Discord
+          </button>
+          <button
+            id="mobile-menu-btn"
+            class="md:hidden w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors text-gray-600"
+          >
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[110] hidden">
+      <div
+        class="absolute inset-0 bg-ocean-900/60 backdrop-blur-md opacity-0 transition-opacity duration-300"
+        id="mobile-menu-overlay"
+      ></div>
+      <div
+        class="absolute right-0 top-0 bottom-0 w-[80%] max-w-sm bg-white shadow-2xl translate-x-full transition-transform duration-500 ease-out p-8 flex flex-col"
+        id="mobile-menu-content"
+      >
+        <div class="flex items-center justify-between mb-12">
+          <div class="flex items-center gap-2">
+            <img
+              src="logo pepeleghiji.png"
+              alt="Logo"
+              class="w-8 h-8 object-contain"
+            />
+            <span class="font-bold text-ocean-900">X PPLG 1</span>
+          </div>
+          <button
+            id="close-menu-btn"
+            class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors text-gray-400"
+          >
+            <i class="fas fa-times text-2xl"></i>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-6 text-lg font-semibold text-gray-700">
+          <a
+            href="index.html"
+            class="mobile-nav-link flex items-center gap-4 hover:text-ocean-600 transition-colors"
+          >
+            <i class="fas fa-home w-6 text-ocean-400"></i> Beranda
+          </a>
+          <a
+            href="index.html#struktur"
+            class="mobile-nav-link flex items-center gap-4 text-ocean-600 transition-colors"
+          >
+            <i class="fas fa-sitemap w-6 text-ocean-600"></i> Struktur
+          </a>
+          <a
+            href="index.html#siswa"
+            class="mobile-nav-link flex items-center gap-4 hover:text-ocean-600 transition-colors"
+          >
+            <i class="fas fa-users w-6 text-ocean-400"></i> Siswa
+          </a>
+          <a
+            href="index.html#galeri"
+            class="mobile-nav-link flex items-center gap-4 hover:text-ocean-600 transition-colors"
+          >
+            <i class="fas fa-images w-6 text-ocean-400"></i> Galeri
+          </a>
+          <a
+            href="index.html#kontak"
+            class="mobile-nav-link flex items-center gap-4 hover:text-ocean-600 transition-colors"
+          >
+            <i class="fas fa-envelope w-6 text-ocean-400"></i> Kontak
+          </a>
+        </div>
+
+        <div class="mt-auto pt-8 border-t border-gray-100">
+          <button
+            onclick="showNotification()"
+            class="w-full btn-primary px-6 py-4 rounded-xl font-semibold text-white bg-gradient-to-r from-ocean-500 to-blue-600 flex items-center justify-center gap-2"
+          >
+            <i class="fab fa-discord"></i>
+            Join Our Discord
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-12 px-6">
+      <div class="container mx-auto max-w-6xl">
+        <!-- Breadcrumb -->
+        <div
+          class="flex items-center gap-2 text-sm text-gray-500 mb-8 reveal reveal-left"
+        >
+          <a
+            href="index.html"
+            class="flex items-center gap-2 hover:text-ocean-600 transition-all group px-4 py-2 bg-white rounded-full shadow-sm border border-gray-100"
+          >
+            <i
+              class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"
+            ></i>
+            Back to Home
+          </a>
+          <span class="text-gray-300">|</span>
+          <div class="flex items-center gap-2">
+            <span>Leadership</span>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <span class="text-ocean-600 font-bold">Septiani Ananda</span>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+          <!-- Left Column - Image -->
+          <div class="lg:col-span-5 reveal reveal-left">
+            <div
+              class="profile-image-container rounded-3xl overflow-hidden shadow-2xl bg-white p-2"
+            >
+              <div
+                class="relative rounded-2xl overflow-hidden bg-gradient-to-b from-ocean-100 to-ocean-50"
+              >
+                <img
+                  src="septuy.jpg"
+                  alt="Septiani Ananda"
+                  class="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700"
+                />
+
+                <!-- Status Badge -->
+                <div class="absolute bottom-6 left-6 right-6">
+                  <div
+                    class="glass-card rounded-2xl p-4 flex items-center gap-4 badge-float shadow-xl"
+                  >
+                    <div
+                      class="w-12 h-12 bg-gradient-to-br from-blue-400 to-cyan-400 rounded-xl flex items-center justify-center text-white shadow-lg"
+                    >
+                      <i class="fas fa-crown text-xl"></i>
+                    </div>
+                    <div>
+                      <p
+                        class="text-xs text-gray-500 uppercase tracking-wider font-semibold"
+                      >
+                        Position
+                      </p>
+                      <p class="font-bold text-gray-900">Vice Captain</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column - Info -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Header -->
+            <div class="reveal reveal-right stagger-1">
+              <div class="flex flex-wrap gap-3 mb-4">
+                <span
+                  class="px-4 py-1.5 bg-ocean-100 text-ocean-700 rounded-full text-sm font-semibold border border-ocean-200"
+                >
+                  STUDENT
+                </span>
+                <span
+                  class="px-4 py-1.5 bg-gray-100 text-gray-700 rounded-full text-sm font-semibold border border-gray-200"
+                >
+                  SUPPORTIVE
+                </span>
+              </div>
+
+              <h1 class="text-4xl md:text-5xl font-bold text-ocean-900 mb-4">
+                Septiani Ananda
+              </h1>
+
+              <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                Septiani adalah Wakil Ketua Kelas yang sangat teliti dan
+                terorganisir. Ia selalu membantu ketua kelas dalam menjaga
+                ketertiban dan kelancaran kegiatan belajar mengajar di X PPLG 1.
+              </p>
+
+              <!-- Social Links -->
+              <div class="flex gap-3 mb-8">
+                <button
+                  class="social-btn w-12 h-12 rounded-full border-2 border-gray-200 flex items-center justify-center text-gray-600"
+                >
+                  <i class="fab fa-instagram"></i>
+                </button>
+                <button
+                  class="social-btn w-12 h-12 rounded-full border-2 border-gray-200 flex items-center justify-center text-gray-600"
+                >
+                  <i class="fas fa-envelope"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Info Cards Grid -->
+            <div class="grid md:grid-cols-2 gap-4 reveal reveal-up stagger-2">
+              <!-- Hobbies -->
+              <div
+                class="info-card glass-card rounded-2xl p-6 border border-gray-100"
+              >
+                <div
+                  class="w-12 h-12 bg-cyan-100 rounded-xl flex items-center justify-center text-cyan-600 mb-4"
+                >
+                  <i class="fas fa-book text-xl"></i>
+                </div>
+                <p class="text-sm text-gray-500 mb-1">Hobi & Interests</p>
+                <p class="font-bold text-gray-900 text-lg">
+                  Reading, Writing, Design
+                </p>
+              </div>
+
+              <!-- Dream -->
+              <div
+                class="info-card glass-card rounded-2xl p-6 border border-gray-100"
+              >
+                <div
+                  class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 mb-4"
+                >
+                  <i class="fas fa-magic text-xl"></i>
+                </div>
+                <p class="text-sm text-gray-500 mb-1">Cita-cita (Dream)</p>
+                <p class="font-bold text-gray-900 text-lg">UI/UX Designer</p>
+              </div>
+            </div>
+
+            <!-- Quote -->
+            <div
+              class="quote-box rounded-2xl p-8 text-white relative reveal reveal-up stagger-3"
+            >
+              <div class="wave-decoration"></div>
+              <div class="relative z-10">
+                <div
+                  class="flex items-center gap-2 mb-3 text-cyan-300 text-sm font-semibold uppercase tracking-wider"
+                >
+                  <i class="fas fa-quote-left"></i>
+                  Motto Hidup
+                </div>
+                <p
+                  class="text-2xl md:text-3xl font-light italic leading-relaxed"
+                >
+                  "Together we are stronger. Tidak ada yang tidak mungkin jika
+                  dikerjakan bersama."
+                </p>
+              </div>
+              <div class="absolute right-6 top-1/2 -translate-y-1/2 opacity-20">
+                <i class="fas fa-heart text-6xl"></i>
+              </div>
+            </div>
+
+            <!-- Class Information -->
+            <div class="reveal reveal-up stagger-4">
+              <h3 class="font-bold text-xl text-gray-900 mb-4">
+                Class Information
+              </h3>
+              <div
+                class="glass-card rounded-2xl border border-gray-100 overflow-hidden"
+              >
+                <div
+                  class="info-row flex items-center justify-between p-4 border-b border-gray-100 cursor-pointer"
+                >
+                  <span class="text-gray-600">Class Year</span>
+                  <span class="font-semibold text-gray-900">2025 - 2026</span>
+                </div>
+                <div
+                  class="info-row flex items-center justify-between p-4 border-b border-gray-100 cursor-pointer"
+                >
+                  <span class="text-gray-600">Homeroom Teacher</span>
+                  <span class="font-semibold text-gray-900"
+                    >Pak Rizki M. Ramadan</span
+                  >
+                </div>
+                <div
+                  class="info-row flex items-center justify-between p-4 cursor-pointer"
+                >
+                  <span class="text-gray-600">Attendance Rate</span>
+                  <span
+                    class="font-semibold text-green-600 bg-green-50 px-3 py-1 rounded-full text-sm"
+                    >99%</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 mt-12">
+      <div
+        class="container mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4"
+      >
+        <div class="flex items-center gap-2 text-gray-500 text-sm">
+          <div
+            class="w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center text-xs"
+          >
+            P
+          </div>
+          <span>2025 X PPLG 1. All rights reserved.</span>
+        </div>
+        <div class="flex gap-6 text-sm text-gray-500">
+          <a href="#" class="hover:text-ocean-600 transition-colors"
+            >Privacy Policy</a
+          >
+          <a href="#" class="hover:text-ocean-600 transition-colors"
+            >Terms of Service</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- Music Player -->
+    <div class="music-player" id="musicPlayer">
+      <div class="player-container" id="playerContainer">
+        <!-- Progress Bar -->
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Album Art -->
+        <div class="album-art" id="playerToggle">
+          <i class="fas fa-music" id="musicIcon"></i>
+          <div class="music-visualizer">
+            <div class="vis-bar vis-1"></div>
+            <div class="vis-bar vis-2"></div>
+            <div class="vis-bar vis-3"></div>
+          </div>
+        </div>
+
+        <!-- Track Info -->
+        <div class="music-info">
+          <span class="track-name">Kota Ini Tak Sama Tanpa Mu</span>
+          <span class="artist-name">X PPLG 1 - Music</span>
+        </div>
+
+        <!-- Controls -->
+        <div class="player-controls">
+          <button class="play-btn" id="playBtn">
+            <i class="fas fa-play" id="playIcon"></i>
+          </button>
+        </div>
+      </div>
+      <audio id="mainAudio" loop>
+        <source src="kota.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <!-- Notification Toast -->
+
+    <div
+      id="notification"
+      class="fixed bottom-6 right-6 bg-ocean-600 text-white px-6 py-4 rounded-xl shadow-2xl transform translate-y-24 opacity-0 transition-all duration-500 z-50 flex items-center gap-3"
+    >
+      <i class="fas fa-check-circle text-xl"></i>
+      <div>
+        <p class="font-semibold">Request Sent!</p>
+        <p class="text-sm text-ocean-100">
+          Our Discord invite is coming your way.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      // Music Player Logic
+      const playerContainer = document.getElementById("playerContainer");
+      const playerToggle = document.getElementById("playerToggle");
+      const playBtn = document.getElementById("playBtn");
+      const playIcon = document.getElementById("playIcon");
+      const mainAudio = document.getElementById("mainAudio");
+      const progressFill = document.getElementById("progressFill");
+
+      if (playerToggle) {
+        playerToggle.addEventListener("click", (e) => {
+          e.stopPropagation();
+          playerContainer.classList.toggle("expanded");
+        });
+      }
+
+      document.addEventListener("click", (e) => {
+        if (playerContainer && !playerContainer.contains(e.target)) {
+          playerContainer.classList.remove("expanded");
+        }
+      });
+
+      if (playBtn) {
+        playBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (mainAudio.paused) {
+            mainAudio.play();
+            playerContainer.classList.add("playing");
+            playIcon.className = "fas fa-pause";
+          } else {
+            mainAudio.pause();
+            playerContainer.classList.remove("playing");
+            playIcon.className = "fas fa-play";
+          }
+        });
+      }
+
+      if (mainAudio) {
+        mainAudio.addEventListener("timeupdate", () => {
+          const percent = (mainAudio.currentTime / mainAudio.duration) * 100;
+          progressFill.style.width = percent + "%";
+        });
+      }
+
+      // Mobile Menu Logic
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const closeMenuBtn = document.getElementById("close-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const mobileMenuContent = document.getElementById("mobile-menu-content");
+      const mobileMenuOverlay = document.getElementById("mobile-menu-overlay");
+      const mobileLinks = document.querySelectorAll(".mobile-nav-link");
+
+      function openMenu() {
+        mobileMenu.classList.remove("hidden");
+        setTimeout(() => {
+          mobileMenuContent.classList.remove("translate-x-full");
+          mobileMenuOverlay.classList.add("opacity-100");
+        }, 10);
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeMenu() {
+        mobileMenuContent.classList.add("translate-x-full");
+        mobileMenuOverlay.classList.remove("opacity-100");
+        setTimeout(() => {
+          mobileMenu.classList.add("hidden");
+        }, 500);
+        document.body.style.overflow = "";
+      }
+
+      // Notification Function
+      function showNotification() {
+        const notification = document.getElementById("notification");
+        notification.classList.remove("translate-y-24", "opacity-0");
+
+        setTimeout(() => {
+          notification.classList.add("translate-y-24", "opacity-0");
+        }, 3000);
+      }
+
+      if (mobileMenuBtn) mobileMenuBtn.onclick = openMenu;
+      if (closeMenuBtn) closeMenuBtn.onclick = closeMenu;
+      if (mobileMenuOverlay) mobileMenuOverlay.onclick = closeMenu;
+      mobileLinks.forEach((link) => (link.onclick = closeMenu));
+
+      // Navbar scroll effect
+      window.addEventListener("scroll", () => {
+        const nav = document.querySelector("nav > div");
+        if (window.scrollY > 50) {
+          nav.classList.add("py-2", "shadow-xl");
+          nav.classList.remove("py-3");
+        } else {
+          nav.classList.remove("py-2", "shadow-xl");
+          nav.classList.add("py-3");
+        }
+      });
+    </script>
+  </body>
+</html>

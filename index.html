@@ -1,0 +1,2335 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kelas X PPLG 1: Rizki Muhammad Ramadan, S.kom</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+            },
+            colors: {
+              ocean: {
+                900: "#0f172a",
+                800: "#1e3a5f",
+                700: "#1e40af",
+                600: "#2563eb",
+                500: "#3b82f6",
+                400: "#60a5fa",
+                300: "#93c5fd",
+                100: "#dbeafe",
+                50: "#eff6ff",
+              },
+            },
+            animation: {
+              float: "float 6s ease-in-out infinite",
+              wave: "wave 8s linear infinite",
+              "fade-up": "fadeUp 0.8s ease-out forwards",
+              "fade-in": "fadeIn 0.6s ease-out forwards",
+              "scale-in": "scaleIn 0.5s ease-out forwards",
+              "slide-right":
+                "slideRight 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards",
+              "slide-left":
+                "slideLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards",
+              "zoom-in":
+                "zoomIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
+              "type-cursor": "cursor 0.75s step-end infinite",
+              "pulse-slow": "pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0px)" },
+                "50%": { transform: "translateY(-20px)" },
+              },
+              wave: {
+                "0%": { transform: "translateX(0) translateZ(0) scaleY(1)" },
+                "50%": {
+                  transform: "translateX(-25%) translateZ(0) scaleY(0.8)",
+                },
+                "100%": {
+                  transform: "translateX(-50%) translateZ(0) scaleY(1)",
+                },
+              },
+              fadeUp: {
+                "0%": { opacity: "0", transform: "translateY(40px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              fadeIn: {
+                "0%": { opacity: "0" },
+                "100%": { opacity: "1" },
+              },
+              scaleIn: {
+                "0%": { opacity: "0", transform: "scale(0.9)" },
+                "100%": { opacity: "1", transform: "scale(1)" },
+              },
+              slideRight: {
+                "0%": { opacity: "0", transform: "translateX(-50px)" },
+                "100%": { opacity: "1", transform: "translateX(0)" },
+              },
+              slideLeft: {
+                "0%": { opacity: "0", transform: "translateX(50px)" },
+                "100%": { opacity: "1", transform: "translateX(0)" },
+              },
+              zoomIn: {
+                "0%": { opacity: "0", transform: "scale(0.5)" },
+                "100%": { opacity: "1", transform: "scale(1)" },
+              },
+              cursor: {
+                "from, to": { borderColor: "transparent" },
+                "50%": { borderColor: "white" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html,
+      body {
+        scroll-behavior: smooth !important;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 5px;
+        border: 2px solid #f1f5f9;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #3b82f6;
+      }
+
+      .glass-nav {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .hero-gradient {
+        background: linear-gradient(
+          135deg,
+          #0f172a 0%,
+          #1e3a5f 50%,
+          #1e40af 100%
+        );
+        background-attachment: fixed;
+      }
+
+      .wave-container {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 200%;
+        height: 100px;
+        overflow: hidden;
+      }
+
+      .wave {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 200%;
+        height: 100%;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='1' d='M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+        background-size: 50% 100%;
+        animation: wave 20s linear infinite;
+      }
+
+      .card-hover {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.15);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4);
+      }
+
+      .btn-secondary {
+        transition: all 0.3s ease;
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+
+      .image-reveal {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        transition: clip-path 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Typewriter Cursor */
+      .typewriter::after {
+        content: "";
+        border-right: 3px solid white;
+        margin-left: 5px;
+        animation: cursor 0.75s step-end infinite;
+      }
+
+      /* Scroll Reveal Base */
+      .reveal {
+        opacity: 0;
+        transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        will-change: transform, opacity;
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) !important;
+      }
+
+      /* Reveal Directions */
+      .reveal-up {
+        transform: translateY(40px);
+      }
+
+      .reveal-down {
+        transform: translateY(-40px);
+      }
+
+      .reveal-left {
+        transform: translateX(-50px);
+      }
+
+      .reveal-right {
+        transform: translateX(50px);
+      }
+
+      .reveal-zoom {
+        transform: scale(0.95);
+      }
+
+      /* Staggered Delays */
+      .stagger-1 {
+        transition-delay: 0.1s;
+      }
+      .stagger-2 {
+        transition-delay: 0.2s;
+      }
+      .stagger-3 {
+        transition-delay: 0.3s;
+      }
+      .stagger-4 {
+        transition-delay: 0.4s;
+      }
+      .stagger-5 {
+        transition-delay: 0.5s;
+      }
+
+      .stagger-1 {
+        animation-delay: 0.1s;
+      }
+      .stagger-2 {
+        animation-delay: 0.2s;
+      }
+      .stagger-3 {
+        animation-delay: 0.3s;
+      }
+      .stagger-4 {
+        animation-delay: 0.4s;
+      }
+      .stagger-5 {
+        animation-delay: 0.5s;
+      }
+
+      /* Reveal Animations */
+      .reveal {
+        opacity: 0;
+        transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        will-change: transform, opacity;
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) !important;
+      }
+
+      .reveal-up {
+        transform: translateY(50px);
+      }
+      .reveal-down {
+        transform: translateY(-50px);
+      }
+      .reveal-left {
+        transform: translateX(-50px);
+      }
+      .reveal-right {
+        transform: translateX(50px);
+      }
+      .reveal-zoom {
+        transform: scale(0.9);
+      }
+
+      .stagger-1 {
+        transition-delay: 0.1s;
+      }
+      .stagger-2 {
+        transition-delay: 0.2s;
+      }
+      .stagger-3 {
+        transition-delay: 0.3s;
+      }
+      .stagger-4 {
+        transition-delay: 0.4s;
+      }
+      .stagger-5 {
+        transition-delay: 0.5s;
+      }
+
+      .nav-link {
+        position: relative;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: #3b82f6;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        transform: translateX(-50%);
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      .floating-badge {
+        animation: float 3s ease-in-out infinite;
+      }
+
+      .gradient-text {
+        background: linear-gradient(
+          135deg,
+          #60a5fa 0%,
+          #3b82f6 50%,
+          #2563eb 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .masonry-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+
+      .masonry-item:nth-child(4) {
+        grid-column: span 1;
+        grid-row: span 2;
+      }
+
+      @media (max-width: 768px) {
+        .masonry-grid {
+          grid-template-columns: 1fr;
+        }
+        .masonry-item:nth-child(4) {
+          grid-column: span 1;
+          grid-row: span 1;
+        }
+      }
+
+      .input-focus {
+        transition: all 0.3s ease;
+      }
+
+      .input-focus:focus {
+        transform: scale(1.02);
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+      }
+
+      .social-icon {
+        transition: all 0.3s ease;
+      }
+
+      .social-icon:hover {
+        transform: translateY(-4px) scale(1.1);
+        color: #3b82f6;
+      }
+
+      .leader-card {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .leader-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .leader-card:hover .leader-image {
+        transform: scale(1.1) rotate(3deg);
+      }
+
+      .leader-image {
+        transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      /* Music Player Styles */
+      .music-player {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 1000;
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .player-container {
+        background: rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(25px) saturate(200%);
+        -webkit-backdrop-filter: blur(25px) saturate(200%);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 2rem;
+        padding: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0;
+        box-shadow:
+          0 25px 50px -12px rgba(0, 0, 0, 0.15),
+          inset 0 0 20px rgba(255, 255, 255, 0.2);
+        width: 56px;
+        height: 56px;
+        overflow: hidden;
+        transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        cursor: pointer;
+        position: relative;
+      }
+
+      .player-container::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          120deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transform: translateX(-100%);
+        transition: 0.6s;
+      }
+
+      .player-container:hover::before {
+        transform: translateX(100%);
+      }
+
+      .player-container.expanded {
+        width: 300px;
+        gap: 1rem;
+        padding-right: 1.25rem;
+      }
+
+      .album-art {
+        width: 40px;
+        height: 40px;
+        border-radius: 1.5rem;
+        background: linear-gradient(135deg, #3b82f6, #1e40af);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        flex-shrink: 0;
+        position: relative;
+        transition: all 0.5s ease;
+      }
+
+      .player-container.playing .album-art {
+        border-radius: 50%;
+      }
+
+      .player-container.playing #musicIcon {
+        opacity: 0;
+      }
+
+      .music-info {
+        flex: 1;
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: all 0.3s ease;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+
+      .player-container.expanded .music-info {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .track-name {
+        font-weight: 700;
+        font-size: 0.875rem;
+        color: #1e293b;
+        display: block;
+      }
+
+      .artist-name {
+        font-size: 0.75rem;
+        color: #64748b;
+        display: block;
+      }
+
+      .player-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        opacity: 0;
+        transition: all 0.3s ease;
+      }
+
+      .player-container.expanded .player-controls {
+        opacity: 1;
+      }
+
+      .play-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #3b82f6;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        transition: all 0.2s ease;
+      }
+
+      .play-btn:hover {
+        transform: scale(1.1);
+      }
+
+      .music-visualizer {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .player-container.playing .music-visualizer {
+        opacity: 1;
+      }
+
+      .vis-bar {
+        width: 2px;
+        height: 10px;
+        background: white;
+        border-radius: 1px;
+        animation: vis-anim 0.5s ease-in-out infinite alternate;
+      }
+
+      .vis-1 {
+        animation-duration: 0.5s;
+        animation-delay: 0.1s;
+      }
+      .vis-2 {
+        animation-duration: 0.7s;
+        animation-delay: 0.2s;
+      }
+      .vis-3 {
+        animation-duration: 0.4s;
+        animation-delay: 0s;
+      }
+
+      @keyframes vis-anim {
+        0% {
+          height: 4px;
+        }
+        100% {
+          height: 12px;
+        }
+      }
+
+      .progress-bar-container {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: rgba(0, 0, 0, 0.05);
+      }
+
+      .progress-bar-fill {
+        height: 100%;
+        background: #3b82f6;
+        width: 0%;
+        transition: width 0.1s linear;
+      }
+
+      /* Fancy Underline for Headings */
+      .section-title {
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 40px;
+        height: 4px;
+        background: #3b82f6;
+        border-radius: 2px;
+        transition: width 0.3s ease;
+      }
+
+      .reveal.active .section-title::after {
+        width: 100%;
+      }
+
+      .quote-icon {
+        animation: pulse-slow 2s ease-in-out infinite;
+      }
+      .logo {
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+        object-position: center;
+        border-radius: 50%;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-800">
+    <!-- Navigation -->
+    <nav
+      class="fixed top-4 left-1/2 transform -translate-x-1/2 z-[100] w-[95%] max-w-6xl"
+    >
+      <div
+        class="glass-nav rounded-full px-6 py-3 flex items-center justify-between shadow-lg opacity-0 animate-fade-in"
+      >
+        <div
+          class="flex items-center gap-2 cursor-pointer group"
+          onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+        >
+          <div
+            class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-inner group-hover:scale-110 transition-transform"
+          >
+            <img src="logo pepeleghiji.png" alt="logo" class="logo" />
+          </div>
+          <div class="flex flex-col">
+            <span class="font-bold text-ocean-900 leading-tight"
+              >Kelas X PPLG 1</span
+            >
+            <span
+              class="text-[10px] text-ocean-500 font-semibold uppercase tracking-widest leading-tight"
+              >Rizki Muhammad Ramadan, S.kom</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600"
+        >
+          <a href="#" class="nav-link hover:text-ocean-600 transition-colors"
+            >Beranda</a
+          >
+          <a
+            href="#struktur"
+            class="nav-link hover:text-ocean-600 transition-colors"
+            >Struktur</a
+          >
+          <a
+            href="#siswa"
+            class="nav-link hover:text-ocean-600 transition-colors"
+            >Siswa</a
+          >
+          <a
+            href="#galeri"
+            class="nav-link hover:text-ocean-600 transition-colors"
+            >Galeri</a
+          >
+          <a
+            href="#kontak"
+            class="nav-link hover:text-ocean-600 transition-colors"
+            >Kontak</a
+          >
+        </div>
+
+        <div class="flex items-center gap-4">
+          <button
+            class="hidden md:block px-5 py-2 bg-ocean-100 text-ocean-700 rounded-full text-xs font-bold hover:bg-ocean-200 transition-colors"
+          >
+            Join Discord
+          </button>
+          <button
+            id="mobile-menu-btn"
+            class="md:hidden w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors text-gray-600"
+          >
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[110] hidden">
+      <div
+        class="absolute inset-0 bg-ocean-900/60 backdrop-blur-md opacity-0 transition-opacity duration-300"
+        id="mobile-menu-overlay"
+      ></div>
+      <div
+        class="absolute right-0 top-0 bottom-0 w-[80%] max-w-sm bg-white shadow-2xl translate-x-full transition-transform duration-500 ease-out p-8 flex flex-col"
+        id="mobile-menu-content"
+      >
+        <div class="flex items-center justify-between mb-12">
+          <div class="flex items-center gap-2">
+            <div
+              class="w-8 h-8 bg-ocean-600 rounded-lg flex items-center justify-center text-white font-bold text-sm"
+            >
+              K
+            </div>
+            <span class="font-bold text-ocean-900">Kelas X PPLG 1</span>
+          </div>
+          <button
+            id="close-menu-btn"
+            class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors text-gray-400"
+          >
+            <i class="fas fa-times text-2xl"></i>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-6 text-lg font-semibold text-gray-700">
+          <a
+            href="#"
+            class="mobile-nav-link flex items-center gap-4 hover:text-ocean-600 transition-colors"
+          >
+            <i class="fas fa-home w-6 text-ocean-400"></i> Beranda
+          </a>
+          <a
+            href="#struktur"
+            class="mobile-nav-link flex items-center gap-4 hover:text-ocean-600 transition-colors"
+          >
+            <i class="fas fa-sitemap w-6 text-ocean-400"></i> Struktur
+          </a>
+          <a
+            href="#siswa"
+            class="mobile-nav-link flex items-center gap-4 hover:text-ocean-600 transition-colors"
+          >
+            <i class="fas fa-users w-6 text-ocean-400"></i> Siswa
+          </a>
+          <a
+            href="#galeri"
+            class="mobile-nav-link flex items-center gap-4 hover:text-ocean-600 transition-colors"
+          >
+            <i class="fas fa-images w-6 text-ocean-400"></i> Galeri
+          </a>
+          <a
+            href="#kontak"
+            class="mobile-nav-link flex items-center gap-4 hover:text-ocean-600 transition-colors"
+          >
+            <i class="fas fa-envelope w-6 text-ocean-400"></i> Kontak
+          </a>
+        </div>
+
+        <div class="mt-auto pt-8 border-t border-gray-100">
+          <button
+            class="w-full btn-primary py-4 rounded-xl font-semibold text-white flex items-center justify-center gap-2"
+          >
+            <i class="fab fa-discord"></i>
+            Join Our Discord
+          </button>
+          <div class="flex justify-center gap-6 mt-8">
+            <a href="#" class="social-icon text-gray-400"
+              ><i class="fab fa-instagram text-xl"></i
+            ></a>
+            <a href="#" class="social-icon text-gray-400"
+              ><i class="fab fa-twitter text-xl"></i
+            ></a>
+            <a href="#" class="social-icon text-gray-400"
+              ><i class="fab fa-linkedin text-xl"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section
+      class="hero-gradient min-h-screen relative overflow-hidden flex items-center pt-20"
+    >
+      <!-- Animated Background Elements -->
+      <div class="absolute inset-0 overflow-hidden">
+        <div
+          class="absolute top-20 left-10 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float"
+        ></div>
+        <div
+          class="absolute top-40 right-10 w-96 h-96 bg-cyan-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float"
+          style="animation-delay: 2s"
+        ></div>
+        <div
+          class="absolute bottom-20 left-1/3 w-64 h-64 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float"
+          style="animation-delay: 4s"
+        ></div>
+      </div>
+
+      <div class="container mx-auto px-6 relative z-10">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <!-- Left Content -->
+          <div class="text-white space-y-6 reveal reveal-left">
+            <div
+              class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm font-medium border border-white/20"
+            >
+              <span
+                class="w-2 h-2 bg-green-400 rounded-full animate-pulse"
+              ></span>
+              Academic Year 2025/2026
+            </div>
+
+            <h1 class="text-5xl md:text-6xl font-bold leading-tight">
+              Kelas X PPLG 1:<br />
+            </h1>
+            <div class="h-[3rem] flex items-center">
+              <span
+                class="typewriter gradient-text text-[2.2rem] md:text-[2.5rem] font-bold"
+                data-wait="3000"
+                data-words='["RIZKI MUHAMMAD RAMADAN, S.kom", "Wali Kelas X PPLG 1", "Expert in Technology"]'
+              ></span>
+            </div>
+
+            <p
+              class="text-blue-100 text-lg leading-relaxed max-w-lg opacity-90"
+            >
+              In the depths of knowledge, we find unity. Together we navigate
+              the tides of learning, friendship, and discovery in a sea of
+              possibilities.
+            </p>
+
+            <div class="flex flex-wrap gap-4 pt-4">
+              <button
+                onclick="
+                  document
+                    .getElementById('siswa')
+                    .scrollIntoView({ behavior: 'smooth' })
+                "
+                class="btn-primary px-8 py-3 rounded-full font-semibold text-white flex items-center gap-2 group"
+              >
+                Explore Our Class
+                <i
+                  class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"
+                ></i>
+              </button>
+              <button
+                onclick="
+                  document
+                    .getElementById('galeri')
+                    .scrollIntoView({ behavior: 'smooth' })
+                "
+                class="btn-secondary px-8 py-3 rounded-full font-semibold text-white border border-white/30 flex items-center gap-2"
+              >
+                <i class="fas fa-play-circle"></i>
+                View Gallery
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Content - Class Photo -->
+          <div class="relative reveal reveal-right stagger-2">
+            <div
+              class="relative rounded-2xl overflow-hidden shadow-2xl transform hover:scale-[1.02] transition-transform duration-500"
+            >
+              <img
+                src="WhatsApp Image 2025-10-21 at 16.09.01_e3bfe3c1.jpg"
+                alt="Class Photo"
+                class="w-full h-auto object-cover"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"
+              ></div>
+
+              <!-- Floating Info Card -->
+              <div
+                class="absolute bottom-6 left-6 right-6 glass-nav rounded-xl p-4 floating-badge bg-blue-400"
+              >
+                <div class="flex items-center justify-between text-white">
+                  <div>
+                    <p class="text-sm opacity-80">
+                      Class of 'PPLG 1 | 2025/2026
+                    </p>
+                    <p class="font-bold text-lg">46 Students • 1 teacher`</p>
+                  </div>
+                  <div
+                    class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center"
+                  >
+                    <i class="fas fa-users text-xl"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Decorative Elements -->
+            <div
+              class="absolute -top-4 -right-4 w-24 h-24 bg-yellow-400 rounded-full opacity-20 blur-2xl"
+            ></div>
+            <div
+              class="absolute -bottom-4 -left-4 w-32 h-32 bg-blue-400 rounded-full opacity-20 blur-2xl"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wave Divider - Boash Style -->
+      <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+        <svg
+          class="relative block w-full h-[120px] md:h-[150px]"
+          data-name="Layer 1"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1200 120"
+          preserveAspectRatio="none"
+        >
+          <!-- Layer 1: Back wave (subtle) -->
+          <path
+            d="M0,60 C150,100 350,20 600,60 C850,100 1050,20 1200,60 L1200,120 L0,120 Z"
+            fill="rgba(255,255,255,0.1)"
+          />
+          <!-- Layer 2: Middle wave -->
+          <path
+            d="M0,60 C200,20 400,100 600,60 C800,20 1000,100 1200,60 L1200,120 L0,120 Z"
+            fill="rgba(255,255,255,0.3)"
+          />
+          <!-- Layer 3: Front wave -->
+          <path
+            d="M0,80 C180,110 420,50 600,80 C780,110 1020,50 1200,80 L1200,120 L0,120 Z"
+            fill="#ffffff"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Class Leadership Section -->
+    <section id="struktur" class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16 reveal reveal-up">
+          <p
+            class="text-ocean-600 font-semibold text-sm uppercase tracking-wider mb-2"
+          >
+            Structure
+          </p>
+          <h2
+            class="text-3xl md:text-4xl font-bold text-gray-900 section-title"
+          >
+            Class Leadership
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-8">
+          <!-- Leader 1: Homeroom Teacher -->
+          <div
+            onclick="window.location.href = 'detail.html'"
+            class="leader-card bg-white rounded-2xl p-6 text-center border border-gray-100 shadow-lg reveal reveal-zoom stagger-1 cursor-pointer group"
+          >
+            <div class="relative w-24 h-24 mx-auto mb-4">
+              <div
+                class="absolute inset-0 bg-ocean-100 rounded-full transform rotate-6 group-hover:rotate-12 transition-transform"
+              ></div>
+              <img
+                src="wkel.png"
+                alt="Rizki Muhammad Ramadan"
+                class="leader-image relative w-full h-full object-cover object-top rounded-full border-4 border-white shadow-md"
+              />
+              <div
+                class="absolute -bottom-1 -right-1 w-8 h-8 bg-ocean-600 rounded-full flex items-center justify-center text-white text-xs border-2 border-white"
+              >
+                <i class="fas fa-graduation-cap"></i>
+              </div>
+            </div>
+            <h3 class="font-bold text-gray-900 mb-1">Rizki Muhammad Ramadan</h3>
+            <p class="text-ocean-600 text-sm font-medium mb-2">
+              Homeroom Teacher
+            </p>
+            <p class="text-gray-500 text-sm italic">
+              "Building the future through technology"
+            </p>
+          </div>
+
+          <!-- Leader 2: Captain -->
+          <div
+            onclick="window.location.href = 'detail2.html'"
+            class="leader-card bg-white rounded-2xl p-6 text-center border border-gray-100 shadow-lg reveal reveal-zoom stagger-2 cursor-pointer group"
+          >
+            <div class="relative w-24 h-24 mx-auto mb-4">
+              <div
+                class="absolute inset-0 bg-blue-100 rounded-full transform -rotate-3 group-hover:-rotate-6 transition-transform"
+              ></div>
+              <div
+                class="leader-image relative w-full h-full flex items-center justify-center rounded-full bg-blue-600 text-white font-bold text-2xl border-4 border-white shadow-md"
+              >
+                <img
+                  src="rizkuy.jpg"
+                  alt="Muhammad Rizki Maulana"
+                  class="leader-image relative w-full h-full object-cover object-top rounded-full border-4 border-white shadow-md"
+                />
+              </div>
+              <div
+                class="absolute -bottom-1 -right-1 w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-xs border-2 border-white"
+              >
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+            <h3 class="font-bold text-gray-900 mb-1">Muhammad Rizki Maulana</h3>
+            <p class="text-ocean-600 text-sm font-medium mb-2">Class Captain</p>
+            <p class="text-gray-500 text-sm italic">"Unity in innovation"</p>
+          </div>
+
+          <!-- Leader 3: Vice Captain -->
+          <div
+            onclick="window.location.href = 'detail3.html'"
+            class="leader-card bg-white rounded-2xl p-6 text-center border border-gray-100 shadow-lg reveal reveal-zoom stagger-3 cursor-pointer group"
+          >
+            <div class="relative w-24 h-24 mx-auto mb-4">
+              <div
+                class="absolute inset-0 bg-indigo-100 rounded-full transform rotate-3 group-hover:rotate-6 transition-transform"
+              ></div>
+              <div
+                class="leader-image relative w-full h-full flex items-center justify-center rounded-full bg-indigo-600 text-white font-bold text-2xl border-4 border-white shadow-md"
+              >
+                <img
+                  src="septuy.jpg"
+                  alt="Septiani Ananda"
+                  class="leader-image relative w-full h-full object-cover object-top rounded-full border-4 border-white shadow-md"
+                />
+              </div>
+              <div
+                class="absolute -bottom-1 -right-1 w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center text-white text-xs border-2 border-white"
+              >
+                <i class="fas fa-crown"></i>
+              </div>
+            </div>
+            <h3 class="font-bold text-gray-900 mb-1">Septiani Ananda</h3>
+            <p class="text-ocean-600 text-sm font-medium mb-2">Vice Captain</p>
+            <p class="text-gray-500 text-sm italic">
+              "Together we are stronger"
+            </p>
+          </div>
+
+          <!-- Leader 4: Secretary -->
+          <div
+            onclick="window.location.href = 'detail4.html'"
+            class="leader-card bg-white rounded-2xl p-6 text-center border border-gray-100 shadow-lg reveal reveal-zoom stagger-4 cursor-pointer group"
+          >
+            <div class="relative w-24 h-24 mx-auto mb-4">
+              <div
+                class="absolute inset-0 bg-pink-100 rounded-full transform -rotate-6 group-hover:-rotate-12 transition-transform"
+              ></div>
+              <div
+                class="leader-image relative w-full h-full flex items-center justify-center rounded-full bg-pink-600 text-white font-bold text-2xl border-4 border-white shadow-md"
+              >
+                <img
+                  src="siganteng.jpg"
+                  alt="Muhammad Devara Hermawan"
+                  class="leader-image relative w-full h-full object-cover object-center rounded-full border-4 border-white shadow-md"
+                />
+              </div>
+              <div
+                class="absolute -bottom-1 -right-1 w-8 h-8 bg-pink-600 rounded-full flex items-center justify-center text-white text-xs border-2 border-white"
+              >
+                <i class="fas fa-pen"></i>
+              </div>
+            </div>
+            <h3 class="font-bold text-gray-900 mb-1">
+              Muhammad Devara Hermawan
+            </h3>
+            <p class="text-ocean-600 text-sm font-medium mb-2">
+              Captain of the PPLG Upskilling Division
+            </p>
+            <p class="text-gray-500 text-sm italic">
+              "Precision and organization"
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Students & Mentors Section -->
+    <section id="siswa" class="py-20 bg-gradient-to-b from-white to-ocean-50">
+      <div class="container mx-auto px-6">
+        <div class="flex items-center justify-between mb-12 reveal reveal-up">
+          <div>
+            <p
+              class="text-ocean-600 font-semibold text-sm uppercase tracking-wider mb-2"
+            >
+              The Crew
+            </p>
+            <h2
+              class="text-3xl md:text-4xl font-bold text-gray-900 section-title"
+            >
+              Our Students & Mentors
+            </h2>
+          </div>
+          <div class="flex gap-2">
+            <button
+              class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-ocean-600 hover:text-white hover:border-ocean-600 transition-all"
+            >
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button
+              class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-ocean-600 hover:text-white hover:border-ocean-600 transition-all"
+            >
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 mb-12">
+          <!-- Students List Start -->
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-1"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-ocean-100 to-ocean-200 text-ocean-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-ocean-300 transition-all duration-300 shadow-lg"
+            >
+              AF
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Abdad Farras O.
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-2"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-blue-100 to-blue-200 text-blue-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-blue-300 transition-all duration-300 shadow-lg"
+            >
+              AK
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Achmad Khadaffi
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-3"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-indigo-100 to-indigo-200 text-indigo-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-indigo-300 transition-all duration-300 shadow-lg"
+            >
+              AA
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Akbar Aldyon H.
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-4"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-cyan-100 to-cyan-200 text-cyan-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-cyan-300 transition-all duration-300 shadow-lg"
+            >
+              AS
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Aldentra S.
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-1"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-pink-100 to-pink-200 text-pink-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-pink-300 transition-all duration-300 shadow-lg"
+            >
+              AN
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Amelia Nurcahyani
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-2"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-purple-100 to-purple-200 text-purple-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-purple-300 transition-all duration-300 shadow-lg"
+            >
+              AP
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Angeliska Putri
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-3"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-rose-100 to-rose-200 text-rose-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-rose-300 transition-all duration-300 shadow-lg"
+            >
+              AO
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Ardilla Oktariani
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-4"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-amber-100 to-amber-200 text-amber-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-amber-300 transition-all duration-300 shadow-lg"
+            >
+              AM
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Attariq Maulana
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-1"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-teal-100 to-teal-200 text-teal-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-teal-300 transition-all duration-300 shadow-lg"
+            >
+              BI
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Ba'san Ibrahim
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-2"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-sky-100 to-sky-200 text-sky-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-sky-300 transition-all duration-300 shadow-lg"
+            >
+              CM
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Calvin Michael
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-3"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-emerald-100 to-emerald-200 text-emerald-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-emerald-300 transition-all duration-300 shadow-lg"
+            >
+              DN
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Dahlia Najlaa
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-4"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-violet-100 to-violet-200 text-violet-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-violet-300 transition-all duration-300 shadow-lg"
+            >
+              DR
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Davina Rahma
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+        </div>
+
+        <div
+          class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 mb-12 mt-6"
+        >
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-1"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-orange-100 to-orange-200 text-orange-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-orange-300 transition-all duration-300 shadow-lg"
+            >
+              DZ
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Dzakia Salsabila
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-2"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-lime-100 to-lime-200 text-lime-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-lime-300 transition-all duration-300 shadow-lg"
+            >
+              FR
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Fardan Ramadhan
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-3"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-fuchsia-100 to-fuchsia-200 text-fuchsia-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-fuchsia-300 transition-all duration-300 shadow-lg"
+            >
+              GS
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Galuh Setyaningsih
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-4"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-cyan-100 to-cyan-200 text-cyan-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-cyan-300 transition-all duration-300 shadow-lg"
+            >
+              HT
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Habib Tegar R.
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-1"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-blue-100 to-blue-200 text-blue-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-blue-300 transition-all duration-300 shadow-lg"
+            >
+              IS
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Indah Sri Utami
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-2"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-red-100 to-red-200 text-red-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-red-300 transition-all duration-300 shadow-lg"
+            >
+              KA
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Karim Abdul J.
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-3"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-purple-100 to-purple-200 text-purple-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-purple-300 transition-all duration-300 shadow-lg"
+            >
+              KK
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Kinar Khansa
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-4"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-gray-100 to-gray-200 text-gray-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-gray-300 transition-all duration-300 shadow-lg"
+            >
+              MH
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              M. Haekal Z.
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-1"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-yellow-100 to-yellow-200 text-yellow-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-yellow-300 transition-all duration-300 shadow-lg"
+            >
+              MA
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Maulana Abian F.
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-2"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-indigo-100 to-indigo-200 text-indigo-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-indigo-300 transition-all duration-300 shadow-lg"
+            >
+              MF
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Muhamad Fachri
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-3"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-ocean-100 to-ocean-200 text-ocean-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-ocean-300 transition-all duration-300 shadow-lg"
+            >
+              MR
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Muhamad Rizky
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-4"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-pink-100 to-pink-200 text-pink-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-pink-300 transition-all duration-300 shadow-lg"
+            >
+              MA
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              M. Arsyavin F.
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-1"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-teal-100 to-teal-200 text-teal-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-teal-300 transition-all duration-300 shadow-lg"
+            >
+              MD
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              M. Devara H.
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-2"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-orange-100 to-orange-200 text-orange-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-orange-300 transition-all duration-300 shadow-lg"
+            >
+              MI
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              M. Imam Maliq
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-3"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-lime-100 to-lime-200 text-lime-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-lime-300 transition-all duration-300 shadow-lg"
+            >
+              MN
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              M. Nur Riky
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-4"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-blue-100 to-blue-200 text-blue-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-blue-300 transition-all duration-300 shadow-lg"
+            >
+              MR
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Muhamad Rizki
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-1"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-violet-100 to-violet-200 text-violet-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-violet-300 transition-all duration-300 shadow-lg"
+            >
+              NA
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Namira A.
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-2"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-pink-100 to-pink-200 text-pink-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-pink-300 transition-all duration-300 shadow-lg"
+            >
+              NA
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Novia Aulia P.
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-3"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-emerald-100 to-emerald-200 text-emerald-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-emerald-300 transition-all duration-300 shadow-lg"
+            >
+              NM
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Nurizky Maudy
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-4"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-amber-100 to-amber-200 text-amber-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-amber-300 transition-all duration-300 shadow-lg"
+            >
+              PR
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Putra Raden
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-1"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-sky-100 to-sky-200 text-sky-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-sky-300 transition-all duration-300 shadow-lg"
+            >
+              RA
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Rafiqi Althaf
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-2"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-rose-100 to-rose-200 text-rose-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-rose-300 transition-all duration-300 shadow-lg"
+            >
+              RO
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Rahma Oktaviani
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-3"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-indigo-100 to-indigo-200 text-indigo-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-indigo-300 transition-all duration-300 shadow-lg"
+            >
+              RK
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Rakhman Tauhid
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-4"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-purple-100 to-purple-200 text-purple-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-purple-300 transition-all duration-300 shadow-lg"
+            >
+              RY
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Rasyid Ridho
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-1"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-teal-100 to-teal-200 text-teal-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-teal-300 transition-all duration-300 shadow-lg"
+            >
+              RS
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Reka Rizqy S.
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-2"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-blue-100 to-blue-200 text-blue-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-blue-300 transition-all duration-300 shadow-lg"
+            >
+              RV
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Revan Riswadi
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-3"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-orange-100 to-orange-200 text-orange-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-orange-300 transition-all duration-300 shadow-lg"
+            >
+              RA
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Rezqia Aninda
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-4"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-red-100 to-red-200 text-red-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-red-300 transition-all duration-300 shadow-lg"
+            >
+              RB
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Rubilio
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-1"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-pink-100 to-pink-200 text-pink-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-pink-300 transition-all duration-300 shadow-lg"
+            >
+              SA
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Septiani Ananda
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-2"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-emerald-100 to-emerald-200 text-emerald-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-emerald-300 transition-all duration-300 shadow-lg"
+            >
+              SF
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Siti Nur Fadilah
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-3"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-cyan-100 to-cyan-200 text-cyan-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-cyan-300 transition-all duration-300 shadow-lg"
+            >
+              ST
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Siti Salwatun T.
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-4"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-rose-100 to-rose-200 text-rose-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-rose-300 transition-all duration-300 shadow-lg"
+            >
+              SR
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Syakila Ramadani
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-1"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-violet-100 to-violet-200 text-violet-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-violet-300 transition-all duration-300 shadow-lg"
+            >
+              TV
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Tisya Putri V.
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+          <div
+            class="text-center group cursor-pointer reveal reveal-up stagger-2"
+          >
+            <div
+              class="relative w-20 h-20 mx-auto mb-3 flex items-center justify-center rounded-full bg-gradient-to-br from-amber-100 to-amber-200 text-amber-700 font-bold text-xl ring-4 ring-transparent group-hover:ring-amber-300 transition-all duration-300 shadow-lg"
+            >
+              UT
+            </div>
+            <p
+              class="font-semibold text-sm text-gray-900 group-hover:text-ocean-600 transition-colors"
+            >
+              Umu Toyyibah
+            </p>
+            <p class="text-xs text-gray-500">Student</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Class Moments Section -->
+    <section id="galeri" class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-12 reveal reveal-up">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            Class Moments
+          </h2>
+          <p class="text-gray-500 max-w-2xl mx-auto">
+            Capturing the memories, laughter, and learning that shape our
+            journey together
+          </p>
+        </div>
+
+        <div class="masonry-grid">
+          <div
+            class="masonry-item reveal reveal-up stagger-1 group relative overflow-hidden rounded-2xl cursor-pointer"
+          >
+            <img
+              src="memori/memo1.jpg"
+              alt="Moment 1"
+              class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6"
+            >
+              <p
+                class="text-white font-semibold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+              >
+                fotbar
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="masonry-item reveal reveal-up stagger-2 group relative overflow-hidden rounded-2xl cursor-pointer"
+          >
+            <img
+              src="memori/memo2.jpg"
+              alt="Moment 2"
+              class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6"
+            >
+              <p
+                class="text-white font-semibold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+              >
+                fotbar teacher's day
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="masonry-item reveal reveal-up stagger-3 group relative overflow-hidden rounded-2xl cursor-pointer"
+          >
+            <img
+              src="memori/memo3.jpg"
+              alt="Moment 3"
+              class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6"
+            >
+              <p
+                class="text-white font-semibold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+              >
+                hadiah kemerdekaan
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="masonry-item reveal reveal-up stagger-4 group relative overflow-hidden rounded-2xl cursor-pointer row-span-2"
+          >
+            <img
+              src="memori/memo4.jpg"
+              alt="Moment 4"
+              class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6"
+            >
+              <p
+                class="text-white font-semibold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+              >
+                fotbat batik's day
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="masonry-item reveal reveal-up stagger-1 group relative overflow-hidden rounded-2xl cursor-pointer"
+          >
+            <img
+              src="memori/memo5.jpg"
+              alt="Moment 5"
+              class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6"
+            >
+              <p
+                class="text-white font-semibold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+              >
+                fotbar hari pertama
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="masonry-item reveal reveal-up stagger-2 group relative overflow-hidden rounded-2xl cursor-pointer"
+          >
+            <img
+              src="memori/memo1.jpg"
+              alt="Moment 6"
+              class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6"
+            >
+              <p
+                class="text-white font-semibold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+              >
+               fotbar
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-12 reveal reveal-up">
+          <button
+            class="px-8 py-3 border-2 border-gray-300 rounded-full font-semibold text-gray-700 hover:border-ocean-600 hover:text-ocean-600 hover:bg-ocean-50 transition-all duration-300 flex items-center gap-2 mx-auto group"
+          >
+            Load More Memories
+            <i
+              class="fas fa-spinner group-hover:rotate-180 transition-transform duration-500"
+            ></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontak" class="py-20 bg-ocean-50">
+      <div class="container mx-auto px-6">
+        <div
+          class="max-w-2xl mx-auto bg-white rounded-3xl shadow-xl p-8 md:p-12 reveal reveal-up"
+        >
+          <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-2">Get in Touch</h2>
+            <p class="text-gray-500">
+              Have a question for the class? Send us a message!
+            </p>
+          </div>
+
+          <form
+            class="space-y-6"
+            onsubmit="
+              event.preventDefault();
+              showNotification();
+            "
+          >
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-2">
+                <label class="text-sm font-semibold text-gray-700">Name</label>
+                <input
+                  type="text"
+                  placeholder="Your name"
+                  class="input-focus w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-ocean-500 focus:outline-none bg-gray-50 focus:bg-white"
+                />
+              </div>
+              <div class="space-y-2">
+                <label class="text-sm font-semibold text-gray-700">Email</label>
+                <input
+                  type="email"
+                  placeholder="your@email.com"
+                  class="input-focus w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-ocean-500 focus:outline-none bg-gray-50 focus:bg-white"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="text-sm font-semibold text-gray-700">Message</label>
+              <textarea
+                rows="4"
+                placeholder="Write your message here..."
+                class="input-focus w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-ocean-500 focus:outline-none bg-gray-50 focus:bg-white resize-none"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full btn-primary py-4 rounded-xl font-semibold text-white text-lg flex items-center justify-center gap-2 group"
+            >
+              Send Message
+              <i
+                class="fas fa-paper-plane group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+              ></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-ocean-900 text-white py-12 relative overflow-hidden">
+      <!-- Decorative Wave -->
+      <div class="absolute top-0 left-0 w-full overflow-hidden leading-none">
+        <svg
+          class="relative block w-full h-12"
+          data-name="Layer 1"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1200 120"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
+            fill="#f8fafc"
+          ></path>
+        </svg>
+      </div>
+
+      <div class="container mx-auto px-6 pt-8">
+        <div
+          class="flex flex-col md:flex-row items-center justify-between gap-6"
+        >
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center"
+            >
+              <span class="font-bold text-xl">K</span>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg">Kelas X PPLG 1</h3>
+              <p class="text-ocean-300 text-sm">
+                Rizki Muhammad Ramadan, S.kom
+              </p>
+            </div>
+          </div>
+
+          <div class="flex gap-6">
+            <a href="#" class="social-icon text-ocean-300 hover:text-white">
+              <i class="fab fa-instagram text-xl"></i>
+            </a>
+            <a href="#" class="social-icon text-ocean-300 hover:text-white">
+              <i class="fab fa-twitter text-xl"></i>
+            </a>
+            <a href="#" class="social-icon text-ocean-300 hover:text-white">
+              <i class="fab fa-linkedin text-xl"></i>
+            </a>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-white/10 mt-8 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-ocean-300"
+        >
+          <p>&copy; 2026 Kelas X PPLG 1. All rights reserved.</p>
+          <div class="flex gap-6">
+            <a href="#" class="hover:text-white transition-colors"
+              >Privacy Policy</a
+            >
+            <a href="#" class="hover:text-white transition-colors"
+              >Terms of Service</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Music Player -->
+    <div class="music-player" id="musicPlayer">
+      <div class="player-container" id="playerContainer">
+        <!-- Progress Bar -->
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Album Art -->
+        <div class="album-art" id="playerToggle">
+          <i class="fas fa-music" id="musicIcon"></i>
+          <div class="music-visualizer">
+            <div class="vis-bar vis-1"></div>
+            <div class="vis-bar vis-2"></div>
+            <div class="vis-bar vis-3"></div>
+          </div>
+        </div>
+
+        <!-- Track Info -->
+        <div class="music-info">
+          <span class="track-name">Kota Ini Tak Sama Tanpa Mu</span>
+          <span class="artist-name">X PPLG 1 - Music</span>
+        </div>
+
+        <!-- Controls -->
+        <div class="player-controls">
+          <button class="play-btn" id="playBtn">
+            <i class="fas fa-play" id="playIcon"></i>
+          </button>
+        </div>
+      </div>
+      <audio id="mainAudio" loop>
+        <source src="kota.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <!-- Notification Toast -->
+
+    <div
+      id="notification"
+      class="fixed bottom-6 right-6 bg-ocean-600 text-white px-6 py-4 rounded-xl shadow-2xl transform translate-y-24 opacity-0 transition-all duration-500 z-50 flex items-center gap-3"
+    >
+      <i class="fas fa-check-circle text-xl"></i>
+      <div>
+        <p class="font-semibold">Message Sent!</p>
+        <p class="text-sm text-ocean-100">We'll get back to you soon.</p>
+      </div>
+    </div>
+
+    <script>
+      // Mobile Menu Logic
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const closeMenuBtn = document.getElementById("close-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const mobileMenuContent = document.getElementById("mobile-menu-content");
+      const mobileMenuOverlay = document.getElementById("mobile-menu-overlay");
+      const mobileLinks = document.querySelectorAll(".mobile-nav-link");
+
+      function openMenu() {
+        mobileMenu.classList.remove("hidden");
+        setTimeout(() => {
+          mobileMenuContent.classList.remove("translate-x-full");
+          mobileMenuOverlay.classList.add("opacity-100");
+        }, 10);
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeMenu() {
+        mobileMenuContent.classList.add("translate-x-full");
+        mobileMenuOverlay.classList.remove("opacity-100");
+        setTimeout(() => {
+          mobileMenu.classList.add("hidden");
+        }, 500);
+        document.body.style.overflow = "";
+      }
+
+      if (mobileMenuBtn) mobileMenuBtn.onclick = openMenu;
+      if (closeMenuBtn) closeMenuBtn.onclick = closeMenu;
+      if (mobileMenuOverlay) mobileMenuOverlay.onclick = closeMenu;
+      mobileLinks.forEach((link) => (link.onclick = closeMenu));
+
+      // Typewriter Effect
+      class TypeWriter {
+        constructor(txtElement, words, wait = 3000) {
+          this.txtElement = txtElement;
+          this.words = words;
+          this.txt = "";
+          this.wordIndex = 0;
+          this.wait = parseInt(wait, 10);
+          this.type();
+          this.isDeleting = false;
+        }
+
+        type() {
+          const current = this.wordIndex % this.words.length;
+          const fullTxt = this.words[current];
+
+          if (this.isDeleting) {
+            this.txt = fullTxt.substring(0, this.txt.length - 1);
+          } else {
+            this.txt = fullTxt.substring(0, this.txt.length + 1);
+          }
+
+          this.txtElement.innerHTML = `<span class="txt">${this.txt}</span>`;
+
+          let typeSpeed = 100;
+
+          if (this.isDeleting) {
+            typeSpeed /= 2;
+          }
+
+          if (!this.isDeleting && this.txt === fullTxt) {
+            typeSpeed = this.wait;
+            this.isDeleting = true;
+          } else if (this.isDeleting && this.txt === "") {
+            this.isDeleting = false;
+            this.wordIndex++;
+            typeSpeed = 500;
+          }
+
+          setTimeout(() => this.type(), typeSpeed);
+        }
+      }
+
+      // Init On DOM Load
+      document.addEventListener("DOMContentLoaded", init);
+
+      function init() {
+        const txtElement = document.querySelector(".typewriter");
+        if (txtElement) {
+          const words = JSON.parse(txtElement.getAttribute("data-words"));
+          const wait = txtElement.getAttribute("data-wait");
+          new TypeWriter(txtElement, words, wait);
+        }
+
+        // Scroll Reveal Animation Enhanced
+        const observerOptions = {
+          threshold: 0.1,
+          rootMargin: "0px 0px -50px 0px",
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+            }
+          });
+        }, observerOptions);
+
+        document
+          .querySelectorAll(".reveal")
+          .forEach((el) => observer.observe(el));
+
+        // Music Player Enhanced Logic
+        const playerContainer = document.getElementById("playerContainer");
+        const playerToggle = document.getElementById("playerToggle");
+        const playBtn = document.getElementById("playBtn");
+        const playIcon = document.getElementById("playIcon");
+        const mainAudio = document.getElementById("mainAudio");
+        const progressFill = document.getElementById("progressFill");
+
+        if (playerToggle) {
+          playerToggle.onclick = (e) => {
+            e.stopPropagation();
+            playerContainer.classList.toggle("expanded");
+          };
+        }
+
+        if (playBtn) {
+          playBtn.onclick = (e) => {
+            e.stopPropagation();
+            if (mainAudio.paused) {
+              mainAudio.play();
+              playerContainer.classList.add("playing");
+              playIcon.className = "fas fa-pause";
+            } else {
+              mainAudio.pause();
+              playerContainer.classList.remove("playing");
+              playIcon.className = "fas fa-play";
+            }
+          };
+        }
+
+        if (mainAudio) {
+          mainAudio.ontimeupdate = () => {
+            const percent = (mainAudio.currentTime / mainAudio.duration) * 100;
+            progressFill.style.width = percent + "%";
+          };
+        }
+
+        document.addEventListener("click", (e) => {
+          if (playerContainer && !playerContainer.contains(e.target)) {
+            playerContainer.classList.remove("expanded");
+          }
+        });
+
+        // Enhanced Smooth Scroll for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            const targetId = this.getAttribute("href");
+            if (targetId === "#") {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              return;
+            }
+
+            if (targetId.startsWith("#")) {
+              const target = document.querySelector(targetId);
+              if (target) {
+                e.preventDefault();
+                const navHeight = 90; // Balanced offset for fixed navbar
+                const targetPosition =
+                  target.getBoundingClientRect().top +
+                  window.pageYOffset -
+                  navHeight;
+                window.scrollTo({
+                  top: targetPosition,
+                  behavior: "smooth",
+                });
+              }
+            }
+          });
+        });
+      }
+
+      // Smooth Scroll Logic moved inside init
+      // Notification Function
+      function showNotification() {
+        const notification = document.getElementById("notification");
+        notification.classList.remove("translate-y-24", "opacity-0");
+
+        setTimeout(() => {
+          notification.classList.add("translate-y-24", "opacity-0");
+        }, 3000);
+      }
+
+      // Parallax Effect for Background Blobs (Fixed Parallax Bug)
+      window.addEventListener("scroll", () => {
+        const scrolled = window.pageYOffset;
+        const floaters = document.querySelectorAll(".animate-float");
+        floaters.forEach((floater, index) => {
+          const speed = (index + 1) * 0.1;
+          floater.style.transform = `translateY(${scrolled * speed}px)`;
+        });
+
+        // Navbar Glass Effect Enhancement
+        const nav = document.querySelector("nav > div");
+        if (window.scrollY > 50) {
+          nav.classList.add("bg-white/90", "backdrop-blur-xl", "py-2");
+          nav.classList.remove("py-3");
+        } else {
+          nav.classList.remove("bg-white/90", "backdrop-blur-xl", "py-2");
+          nav.classList.add("py-3");
+        }
+      });
+    </script>
+  </body>
+</html>
